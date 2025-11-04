@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INJECTIVE BURNED</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(135deg, #0A0A0F 0%, #1A1A24 100%);
+            color: #FFFFFF;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.1'/%3E%3C/svg%3E");
+            opacity: 0.3;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at 10% 10%, rgba(255, 69, 0, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 90% 90%, rgba(255, 69, 0, 0.1) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 3rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo { display: flex; align-items: center; filter: drop-shadow(0 0 5px rgba(255, 69, 0, 0.5)); }
+        .logo-symbol {
+            width: 32px; height: 32px;
+            background: linear-gradient(135deg, #FFFFFF 0%, #CCCCCC 100%);
+            border-radius: 4px;
+            transform: rotate(45deg);
+            margin-right: 10px;
+            position: relative;
+        }
+        .logo-symbol::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 16px; height: 16px;
+            background: #FF4500;
+            border-radius: 2px;
+        }
+
+        nav ul { display: flex; list-style: none; gap: 2rem; }
+        nav a { color: #FFFFFF; text-decoration: none; text-transform: lowercase; font-weight: 500; transition: 0.3s; }
+        nav a:hover { color: #FF4500; }
+
+        main {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 120px);
+            padding: 2rem;
+            position: relative;
+            z-index: 5;
+        }
+
+        .page { display: none; }
+        .page.active { display: block; }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1200px;
+            width: 100%;
+            align-items: center;
+        }
+
+        h1 { font-size: 4rem; font-weight: 900; line-height: 1.1; margin-bottom: 1.5rem; }
+        .burned-amount { font-size: 3.5rem; font-weight: 700; letter-spacing: 4px; margin: 2rem 0; }
+
+        .button-group { display: flex; gap: 1rem; margin-top: 2.5rem; }
+
+        .btn {
+            padding: 1rem 2rem;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: #FF4500;
+            color: #FFFFFF;
+            box-shadow: 0 0 15px rgba(255, 69, 0, 0.5);
+        }
+        .btn-primary:hover { background: #FF5500; transform: translateY(-2px); }
+
+        .btn-secondary {
+            background: transparent;
+            color: #FFFFFF;
+            border: 1px solid #FFFFFF;
+        }
+        .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); }
+
+        .flame-container { display: flex; justify-content: center; align-items: center; }
+        .flame { width: 350px; height: 450px; position: relative; }
+        .flame-base {
+            position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+            width: 120px; height: 120px; background: radial-gradient(circle, #FF4500 0%, #FF2200 70%, transparent 100%);
+            border-radius: 50%;
+        }
+
+        /* Pages content styling */
+        .content-box {
+            text-align: center;
+        }
+
+        .back-btn {
+            margin-top: 2rem;
+            padding: 1rem 2rem;
+            border: 1px solid #fff;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+            border-radius: 4px;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <div class="logo-symbol"></div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">News</a></li>
+                <li><a href="#">dApps</a></li>
+                <li><a href="#">Integrations</a></li>
+                <li><a href="#">About us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- PAGE 1 -->
+        <div id="page1" class="page active">
+            <div class="hero-container">
+                <div class="text-content">
+                    <h1>INJECTIVE<br>BURNED</h1>
+                    <div class="burned-amount">$344.478</div>
+                    <div class="button-group">
+                        <button id="joinBtn" class="btn btn-primary">JOIN</button>
+                        <button id="exploreBtn" class="btn btn-secondary">EXPLORE MORE</button>
+                    </div>
+                </div>
+                <div class="flame-container">
+                    <div class="flame">
+                        <div class="flame-base"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 2 -->
+        <div id="page2" class="page">
+            <div class="content-box">
+                <h1>Welcome to JOIN Page</h1>
+                <p>This is the second section of your site.</p>
+                <button id="backToMain1" class="back-btn">Back</button>
+            </div>
+        </div>
+
+        <!-- PAGE 3 -->
+        <div id="page3" class="page">
+            <div class="content-box">
+                <h1>Explore More</h1>
+                <p>Here you can discover additional details.</p>
+                <button id="backToMain2" class="back-btn">Back</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const pages = document.querySelectorAll('.page');
+        function showPage(pageId) {
+            pages.forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        document.getElementById('joinBtn').addEventListener('click', () => showPage('page2'));
+        document.getElementById('exploreBtn').addEventListener('click', () => showPage('page3'));
+        document.getElementById('backToMain1').addEventListener('click', () => showPage('page1'));
+        document.getElementById('backToMain2').addEventListener('click', () => showPage('page1'));
+    </script>
+</body>
+</html>
